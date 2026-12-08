@@ -35,7 +35,8 @@
             <Button x:Name="btnAdd" Content="Új könyv felvitele" Margin="3" Click="btnAdd_Click"/>
             <Label Content="Módosítás: "/>
             <Button Content="Módosít" Margin="3" Click="btnUpd_Click"/>
-
+            <Label Content="Törlés: "/>
+            <Button Content="Törlés" Margin="3" Click="btnDel_Click"/>
 
         </StackPanel>
 

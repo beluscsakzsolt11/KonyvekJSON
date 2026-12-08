@@ -117,5 +117,14 @@ namespace KonyvekJSON
             }
         }
 
+        private void btnDel_Click(object sender, RoutedEventArgs e)
+        {
+            if(datagrid.SelectedItem is Konyv selectedKonyv)
+            {
+                konyvek.Remove(selectedKonyv);
+                datagrid.Items.Refresh();
+                jsonkiiras();
+            }
+        }
     }
 }
