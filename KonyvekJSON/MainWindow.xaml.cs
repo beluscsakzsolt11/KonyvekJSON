@@ -1,4 +1,7 @@
-﻿using System.Text;
+﻿using System.IO;
+using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -8,8 +11,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using System.IO;
-using System.Text.Json;
 
 namespace KonyvekJSON
 {
@@ -63,6 +64,16 @@ namespace KonyvekJSON
         {
             InitializeComponent();
         }
+        private void jsonkiiras()
+        {
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string fajlba = JsonSerializer.Serialize<List<Konyv>>(konyvek, options);
+            File.WriteAllText("konyvek.json", fajlba);
+        }
 
         private void btnLoad_Click(object sender, RoutedEventArgs e)
         {
@@ -79,12 +90,32 @@ namespace KonyvekJSON
             var oldalszam = int.Parse(txtPages.Text);
             var kategoriak = txtCategories.Text.Split(',').Select(s => s.Trim()).ToList();
             var ar = int.Parse(txtPrice.Text);
-            var elkeszult = chkFinished.IsChecked ?? false;
+            var elkeszult = chkFinished.IsChecked.Value;
 
             var ujkonyv = new Konyv(cim, szerzok, kiado, oldalszam, kategoriak, ar, elkeszult);
             konyvek.Add(ujkonyv);
             datagrid.Items.Refresh();
             datagrid.ItemsSource = konyvek;
+            jsonkiiras();
         }
+
+        private void btnUpd_Click(object sender, RoutedEventArgs e)
+        {
+            if(datagrid.SelectedItem is Konyv selectedKonyv)
+            {
+                selectedKonyv.cim = txtTitle.Text;
+                selectedKonyv.szerzok = txtAuthors.Text.Split(',').Select(s => s.Trim()).ToList();
+                selectedKonyv.kiado.nev = txtPublisher.Text;
+                selectedKonyv.kiado.kiadas_ev = int.Parse(txtPublishYear.Text);
+                selectedKonyv.kiado.orszag = txtCountry.Text;
+                selectedKonyv.oldalszam = int.Parse(txtPages.Text);
+                selectedKonyv.kategoriak = txtCategories.Text.Split(',').Select(s => s.Trim()).ToList();
+                selectedKonyv.ar = int.Parse(txtPrice.Text);
+                selectedKonyv.elkeszult = chkFinished.IsChecked.Value;
+                datagrid.Items.Refresh();
+                jsonkiiras();
+            }
+        }
+
     }
 }
