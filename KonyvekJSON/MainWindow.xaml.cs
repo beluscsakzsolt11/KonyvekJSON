@@ -8,6 +8,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.IO;
+using System.Text.Json;
 
 namespace KonyvekJSON
 {
@@ -16,9 +18,57 @@ namespace KonyvekJSON
     /// </summary>
     public partial class MainWindow : Window
     {
+        public class Kiado
+        {
+            public string nev { get; set; }
+            public int kiadas_ev { get; set; }
+            public string orszag { get; set; }
+            public Kiado(string nev, int kiadas_ev, string orszag)
+            {
+                this.nev = nev;
+                this.kiadas_ev = kiadas_ev;
+                this.orszag = orszag;
+            }
+        }
+        public class Konyv
+        {
+            public string cim { get; set; }
+            public List<string> szerzok { get; set; }
+            public Kiado kiado { get; set; }
+            public int oldalszam { get; set; }
+            public List<string> kategoriak { get; set; }
+            public int ar { get; set; }
+            public bool elkeszult { get; set; }
+
+            public string SzerzokSzoveg => string.Join(", ", szerzok);
+            public string KategoriakSzoveg => string.Join(", ", kategoriak);
+
+            public Konyv(string cim, List<string> szerzok, Kiado kiado, int oldalszam, List<string> kategoriak, int ar, bool elkeszult)
+            {
+                this.cim = cim;
+                this.szerzok = szerzok;
+                this.kiado = kiado;
+                this.oldalszam = oldalszam;
+                this.kategoriak = kategoriak;
+                this.ar = ar;
+                this.elkeszult = elkeszult;
+            }
+        }
+        public class Konyvtar
+        {
+            public List<Konyv> konyvtar { get; set; }
+        }
+        public List<Konyv> konyvek = new List<Konyv>();
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        private void btnLoad_Click(object sender, RoutedEventArgs e)
+        {
+            var json = File.ReadAllText("konyvek.json");
+            konyvek = JsonSerializer.Deserialize<Konyvtar>(json).konyvtar;
+            datagrid.ItemsSource = konyvek;
         }
     }
 }

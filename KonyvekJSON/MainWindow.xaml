@@ -5,8 +5,30 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KonyvekJSON"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Könyvek" Height="600" Width="900">
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Margin="10">
+            <Label Content="Könyvek felvitele"/>
+            <Button x:Name="btnLoad" Content="Könyvek betöltése" Margin="3" Click="btnLoad_Click"/>
+        </StackPanel>
 
+        <DataGrid x:Name="datagrid" Grid.Column="1" Margin="10"
+                  AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Cím"        Binding="{Binding cim}" />
+                <DataGridTextColumn Header="Szerzők"    Binding="{Binding SzerzokSzoveg}" />
+                <DataGridTextColumn Header="Kiadó"      Binding="{Binding kiado.nev}" />
+                <DataGridTextColumn Header="Kiadás éve" Binding="{Binding kiado.kiadas_ev}" />
+                <DataGridTextColumn Header="Ország"     Binding="{Binding kiado.orszag}" />
+                <DataGridTextColumn Header="Oldalszám"  Binding="{Binding oldalszam}" />
+                <DataGridTextColumn Header="Kategóriák" Binding="{Binding KategoriakSzoveg}" />
+                <DataGridTextColumn Header="Ár"         Binding="{Binding ar, StringFormat={}{0} Ft}" />
+                <DataGridCheckBoxColumn Header="Elkészült" Binding="{Binding elkeszult}" />
+            </DataGrid.Columns>
+        </DataGrid>
     </Grid>
 </Window>
