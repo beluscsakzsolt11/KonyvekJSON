@@ -14,6 +14,28 @@
         <StackPanel Grid.Column="0" Margin="10">
             <Label Content="Könyvek felvitele"/>
             <Button x:Name="btnLoad" Content="Könyvek betöltése" Margin="3" Click="btnLoad_Click"/>
+            <Label Content="ÚJ KÖNYV FELVITELE!" BorderThickness="1" BorderBrush="Black"/>
+            <Label Content="Cím:" />
+            <TextBox x:Name="txtTitle" Margin="3" />
+            <Label Content="Szerzők:" />
+            <TextBox x:Name="txtAuthors" Margin="3" />
+            <Label Content="Kiadó:" />
+            <TextBox x:Name="txtPublisher" Margin="3" />
+            <Label Content="Kiadás éve:" />
+            <TextBox x:Name="txtPublishYear" Margin="3" />
+            <Label Content="Ország:" />
+            <TextBox x:Name="txtCountry" Margin="3" />
+            <Label Content="Oldalszám:" />
+            <TextBox x:Name="txtPages" Margin="3" />
+            <Label Content="Kategóriák:" />
+            <TextBox x:Name="txtCategories" Margin="3" />
+            <Label Content="Ár:" />
+            <TextBox x:Name="txtPrice" Margin="3" />
+            <CheckBox x:Name="chkFinished" Content="Elkészült" Margin="3" />
+            <Button x:Name="btnAdd" Content="Új könyv felvitele" Margin="3" Click="btnAdd_Click"/>
+            
+            
+            
         </StackPanel>
 
         <DataGrid x:Name="datagrid" Grid.Column="1" Margin="10"

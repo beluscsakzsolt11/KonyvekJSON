@@ -70,5 +70,21 @@ namespace KonyvekJSON
             konyvek = JsonSerializer.Deserialize<Konyvtar>(json).konyvtar;
             datagrid.ItemsSource = konyvek;
         }
+
+        private void btnAdd_Click(object sender, RoutedEventArgs e)
+        {
+            var cim = txtTitle.Text;
+            var szerzok = txtAuthors.Text.Split(',').Select(s => s.Trim()).ToList();
+            var kiado = new Kiado(txtPublisher.Text, int.Parse(txtPublishYear.Text), txtCountry.Text);
+            var oldalszam = int.Parse(txtPages.Text);
+            var kategoriak = txtCategories.Text.Split(',').Select(s => s.Trim()).ToList();
+            var ar = int.Parse(txtPrice.Text);
+            var elkeszult = chkFinished.IsChecked ?? false;
+
+            var ujkonyv = new Konyv(cim, szerzok, kiado, oldalszam, kategoriak, ar, elkeszult);
+            konyvek.Add(ujkonyv);
+            datagrid.Items.Refresh();
+            datagrid.ItemsSource = konyvek;
+        }
     }
 }
